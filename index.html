@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dff5ed">
+  <title>FOLLOWER ISLAND</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game">
+    <canvas id="world" aria-label="FOLLOWER ISLAND 3D game world"></canvas>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>FOLLOWER ISLAND</strong><small>작은 섬, 커지는 우리 마을</small></div></div>
+      <div class="top-stats">
+        <div class="stat"><span>구독자</span><b id="subs">0</b></div>
+        <div class="stat"><span>주민</span><b id="people">0</b></div>
+        <div class="stat"><span>섬 단계</span><b id="stage">1 / 6</b></div>
+      </div>
+    </header>
+
+    <aside class="panel left-panel">
+      <div class="panel-head"><div><span class="eyebrow">ISLAND STATUS</span><h2>섬 현황</h2></div><span class="live-dot">LIVE</span></div>
+      <div class="weather-line"><span id="weatherIcon">☀️</span><div><b id="weather">맑음</b><small id="clock">낮 · 봄</small></div></div>
+      <div class="progress-label"><span>다음 섬 확장</span><b id="stageProgressText">0 / 25</b></div>
+      <div class="progress"><i id="stageProgress"></i></div>
+      <div class="resource-grid">
+        <div><span>🪵 나무</span><b id="wood">0</b></div>
+        <div><span>🪨 돌</span><b id="stone">0</b></div>
+        <div><span>⛓️ 철</span><b id="iron">0</b></div>
+        <div><span>🍎 음식</span><b id="food">0</b></div>
+        <div><span>🪙 금</span><b id="gold">0</b></div>
+        <div><span>💎 보석</span><b id="gems">0</b></div>
+      </div>
+      <div class="panel-separator"></div>
+      <div class="panel-head compact"><h3>주민 직업</h3><span class="muted">배정 현황</span></div>
+      <div id="jobs" class="jobs"></div>
+    </aside>
+
+    <aside class="panel right-panel">
+      <span class="eyebrow">COMMUNITY GROWTH</span>
+      <h2>구독자 늘리기</h2>
+      <p class="hint">구독자 한 명이 섬의 주민 한 명이 돼요.</p>
+      <label for="subscriberInput">구독자 수 직접 입력</label>
+      <div class="input-row"><input id="subscriberInput" type="number" min="0" max="10000000" step="1" value="0"><button id="applyBtn">적용</button></div>
+      <button class="add-btn" id="plusBtn">＋ 구독자 +1</button>
+      <div class="panel-separator"></div>
+      <div class="boss-card">
+        <div class="panel-head compact"><h3>보스 레이더</h3><span id="bossStatus" class="pill">대기 중</span></div>
+        <div class="boss-name" id="bossName">첫 번째 보스 · 슬라임</div>
+        <div class="progress"><i id="bossProgress"></i></div>
+        <small id="bossNext">1,000명에서 등장 · 1,000명 남음</small>
+        <div id="bossHealthWrap" class="health-wrap hidden"><div class="health-label"><span id="bossHealthName">SLIME</span><b id="bossHealthText">100%</b></div><div class="health"><i id="bossHealth"></i></div></div>
+      </div>
+      <div class="panel-separator"></div>
+      <div class="panel-head compact"><h3>마을 건설</h3><span class="muted">자원 사용</span></div>
+      <div class="build-list">
+        <button class="build-btn" data-build="house"><span>🏠 집</span><small>🪵 15 · 🪨 5</small></button>
+        <button class="build-btn" data-build="farm"><span>🌾 농장</span><small>🪵 10 · 🪨 8</small></button>
+        <button class="build-btn" data-build="tower"><span>🗼 감시탑</span><small>🪵 20 · ⛓️ 5</small></button>
+      </div>
+    </aside>
+
+    <div class="bottom-hud">
+      <div class="tip"><span>🧭</span><span id="tipText">주민들이 섬을 탐험하고 있어요.</span></div>
+      <div class="controls"><button id="weatherBtn" title="날씨 변경">🌦️ 날씨</button><button id="pauseBtn">Ⅱ 일시정지</button><button id="resetBtn" class="danger">초기화</button></div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="bossBanner" class="boss-banner hidden"><span>⚠️ 보스 출현!</span><b id="bannerText">슬라임</b><small>전사들이 섬을 지키기 위해 출동합니다</small></div>
+    <div id="loading" class="loading">섬을 준비하고 있어요…</div>
+  </div>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
